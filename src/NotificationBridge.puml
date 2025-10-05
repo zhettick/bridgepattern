@@ -1,0 +1,55 @@
+@startuml
+class Main {
+    +main(String[]) : void
+}
+
+interface DeliveryMethod {
+    +deliver() : void
+}
+
+class Email {
+    +deliver() : void
+}
+
+class Sms {
+    +deliver() : void
+}
+class Email implements DeliveryMethod
+class Sms implements DeliveryMethod
+
+abstract class NotificationType {
+    -deliveryMethod : DeliveryMethod
+    +NotificationType(DeliveryMethod deliveryMethod)
+    +notify(String message) : void
+}
+
+class ErrorNotification {
+    +ErrorNotification(DeliveryMethod deliveryMethod)
+    +notify(String message) : void
+}
+
+class WarningNotification {
+    +ErrorNotification(DeliveryMethod deliveryMethod)
+    +notify(String message) : void
+}
+
+class InformationNotification {
+    +ErrorNotification(DeliveryMethod deliveryMethod)
+    +notify(String message) : void
+}
+
+class ErrorNotification extends NotificationType
+class WarningNotification extends NotificationType
+class InformationNotification extends NotificationType
+
+note right of DeliveryMethod
+Implementor — defines the delivery behavior.
+end note
+
+note left of NotificationType
+Abstraction — defines the notification structure and delegates delivery.
+end note
+
+Main --> NotificationType : uses
+NotificationType *-> DeliveryMethod
+@enduml
